@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总统府 · 私人博客 | رئاسة الجمهورية العربية السورية</title>
+<meta name="description" content="叙利亚总统府历史官网风格的私人博客视觉重构 · 本地档案 · 仅限 127.0.0.1">
+<style>
+/* ============================================================
+   叙利亚总统府历史官网风格 · 私人博客
+   配色取证自 Wayback 归档（SANA / وزارة الإعلام 2023）：
+   #ef3636 #990000 #ab1515 #32373c，深色底 + 金/红 为本页再设计
+   纯静态 · 相对路径 · 无外链 CDN / 无外部字体
+   ============================================================ */
+:root{
+  --ink:#0a0908;          /* 近黑底 */
+  --ink-2:#12100c;        /* 面板 */
+  --ink-3:#1a1711;        /* 浅一档面板 */
+  --gold:#c9a227;
+  --gold-2:#e8c96a;
+  --gold-dim:rgba(201,162,39,.28);
+  --red:#8f1d1d;
+  --red-2:#c0392b;
+  --ivory:#ece3cf;
+  --muted:#a99d85;
+  --hair:rgba(201,162,39,.22);
+  --max:1180px;
+  --ar:"Traditional Arabic","Noto Naskh Arabic","Times New Roman",serif;
+  --serif:"Songti SC","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 620px at 50% -10%, rgba(201,162,39,.10), transparent 62%),
+    radial-gradient(900px 520px at 90% 8%, rgba(143,29,29,.16), transparent 60%),
+    linear-gradient(180deg,#0a0908 0%,#0b0a08 45%,#080706 100%);
+  color:var(--ivory);
+  font-family:var(--serif);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* 伊斯兰几何纹样的极淡底纹（纯 CSS，非任何政治标识） */
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,162,39,.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(201,162,39,.035) 0 1px, transparent 1px 22px);
+  opacity:.9;
+  mask-image:radial-gradient(circle at 50% 20%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 20%, #000 0%, transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 26px}
+
+/* ---------- 顶部状态条 ---------- */
+.strip{
+  position:relative;z-index:2;
+  border-bottom:1px solid var(--hair);
+  background:linear-gradient(90deg, rgba(143,29,29,.30), rgba(10,9,8,.2) 45%, rgba(143,29,29,.30));
+  font-family:var(--sans);font-size:12px;letter-spacing:.16em;
+  color:var(--muted);
+}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.strip b{color:var(--gold-2);font-weight:600}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red-2);margin-right:8px;vertical-align:middle;box-shadow:0 0 10px rgba(192,57,43,.8)}
+
+/* ---------- 报头 ---------- */
+.masthead{padding:44px 0 26px;text-align:center}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin-bottom:22px}
+.orn i{display:block;height:1px;width:min(180px,26vw);background:linear-gradient(90deg,transparent,var(--gold-dim),var(--gold))}
+.orn i:last-child{background:linear-gradient(270deg,transparent,var(--gold-dim),var(--gold))}
+.orn span{display:block;width:11px;height:11px;border:1px solid var(--gold);transform:rotate(45deg);box-shadow:0 0 0 4px rgba(201,162,39,.08)}
+.ar-name{
+  font-family:var(--ar);font-size:clamp(26px,4.4vw,46px);line-height:1.5;
+  direction:rtl;color:var(--gold-2);margin:0 0 6px;
+  text-shadow:0 2px 26px rgba(201,162,39,.20);
+}
+.en-name{
+  font-family:var(--sans);font-size:clamp(10px,1.5vw,13px);letter-spacing:.42em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 18px;
+}
+.zh-name{font-size:clamp(15px,2vw,19px);letter-spacing:.5em;color:var(--ivory);margin:0}
+.zh-name em{font-style:normal;color:var(--red-2);letter-spacing:.1em;margin:0 .2em}
+.masthead .rule{margin:26px auto 0;height:3px;max-width:560px;
+  background:linear-gradient(90deg,var(--red) 0 32%,var(--gold) 32% 68%,var(--red) 68% 100%);
+  box-shadow:0 -1px 0 rgba(201,162,39,.18);opacity:.9}
+
+/* ---------- 导航 ---------- */
+nav{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:0;background:rgba(18,16,12,.55)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+nav a{
+  color:var(--ivory);text-decoration:none;font-family:var(--sans);
+  font-size:13px;letter-spacing:.28em;padding:14px 22px;position:relative;transition:.25s;
+}
+nav a::after{content:"";position:absolute;left:50%;bottom:8px;width:0;height:1px;background:var(--gold);transition:.25s;transform:translateX(-50%)}
+nav a:hover{color:var(--gold-2)}
+nav a:hover::after{width:56%}
+
+/* ---------- 区块通用 ---------- */
+section{padding:62px 0}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.sec-head h2{
+  margin:0;font-family:var(--sans);font-weight:600;font-size:clamp(13px,1.7vw,15px);
+  letter-spacing:.34em;color:var(--gold);
+}
+.sec-head .num{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--muted);border:1px solid var(--hair);padding:3px 9px}
+.sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),transparent)}
+.sec-head .sub{display:none}
+
+/* ---------- 一 · 肖像 + 致敬 ---------- */
+.hero{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.portrait{position:relative;padding:14px;background:linear-gradient(160deg,rgba(201,162,39,.10),rgba(10,9,8,.2) 55%);border:1px solid var(--hair)}
+.portrait::before,.portrait::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold);opacity:.85}
+.portrait::before{top:-7px;left:-7px;border-right:0;border-bottom:0}
+.portrait::after{bottom:-7px;right:-7px;border-left:0;border-top:0}
+.portrait img{display:block;width:100%;height:auto;filter:saturate(.92) contrast(1.04)}
+.portrait .cap{
+  display:flex;justify-content:space-between;gap:8px;align-items:center;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--hair);
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;color:var(--muted);
+}
+.portrait .cap b{color:var(--gold-2);font-weight:500}
+.tribute .kicker{font-family:var(--sans);font-size:11px;letter-spacing:.34em;color:var(--red-2);margin:0 0 16px}
+.tribute .ar-quote{
+  font-family:var(--ar);direction:rtl;text-align:right;font-size:clamp(20px,2.9vw,28px);
+  line-height:1.9;color:var(--gold-2);margin:0 0 18px;
+}
+.tribute h1{font-size:clamp(24px,3.4vw,36px);line-height:1.5;margin:0 0 18px;font-weight:600;letter-spacing:.04em}
+.tribute h1 .thin{color:var(--muted);font-weight:400;font-size:.62em;display:block;letter-spacing:.22em;margin-top:10px}
+.tribute p{color:#cfc5b0;margin:0 0 14px;font-size:15.5px}
+.tribute .sig{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-family:var(--sans);
+  font-size:11px;letter-spacing:.16em;color:var(--muted)
+}
+.tribute .sig span{border:1px solid var(--hair);padding:5px 11px;background:rgba(26,23,17,.5)}
+
+/* ---------- 数据条 ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:22px}
+.stats div{background:#0d0c0a;padding:16px 18px}
+.stats b{display:block;font-family:var(--sans);font-size:20px;color:var(--gold-2);letter-spacing:.06em;font-weight:600}
+.stats span{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:var(--muted)}
+
+/* ---------- 二 · 文章列表 ---------- */
+.posts{display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.post{
+  display:grid;grid-template-columns:96px 1fr auto;gap:clamp(14px,2.5vw,30px);align-items:center;
+  background:linear-gradient(180deg,#100e0b,#0c0b09);padding:26px 26px;transition:.28s;text-decoration:none;color:inherit;
+}
+.post:hover{background:linear-gradient(180deg,#16130e,#0f0d0a);box-shadow:inset 0 0 0 1px rgba(201,162,39,.16)}
+.post .no{font-family:var(--sans);font-size:11px;letter-spacing:.22em;color:var(--red-2);border-left:2px solid var(--red);padding-left:12px;line-height:1.7}
+.post .no b{display:block;color:var(--gold);font-weight:600;font-size:12px}
+.post h3{margin:0 0 7px;font-size:clamp(17px,2.2vw,22px);font-weight:600;letter-spacing:.03em}
+.post h3 a{color:var(--ivory);text-decoration:none;transition:.2s}
+.post:hover h3 a{color:var(--gold-2)}
+.post .meta{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin:0}
+.post .go{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--gold);white-space:nowrap}
+.post-note{margin:16px 0 0;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+
+/* ---------- 三 · 关于我 ---------- */
+.about{display:grid;grid-template-columns:1.35fr .75fr;gap:clamp(26px,4vw,56px);align-items:start}
+.about .lead{font-size:17px;color:#d8cfbc;margin:0 0 16px}
+.about p{color:#bdb2a0;margin:0 0 14px;font-size:15px}
+.about .quote{
+  margin:22px 0 0;padding:16px 20px;border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,rgba(201,162,39,.07),transparent);
+  color:var(--gold-2);font-size:15px;letter-spacing:.03em
+}
+.card{border:1px solid var(--hair);background:linear-gradient(160deg,#12100c,#0b0a08);padding:24px}
+.card h4{margin:0 0 16px;font-family:var(--sans);font-size:11.5px;letter-spacing:.3em;color:var(--gold)}
+.card dl{margin:0;font-family:var(--sans);font-size:12.5px;letter-spacing:.04em}
+.card dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(201,162,39,.14)}
+.card dl div:last-child{border-bottom:0}
+.card dt{color:var(--muted)}
+.card dd{margin:0;color:var(--ivory);text-align:right}
+
+/* ---------- 四 · 归档素材 ---------- */
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px}
+.file{
+  display:block;text-decoration:none;color:inherit;border:1px solid var(--hair);
+  background:linear-gradient(180deg,#100e0b,#0a0908);padding:18px 18px 16px;transition:.25s;position:relative;overflow:hidden
+}
+.file::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:.3s}
+.file:hover{border-color:rgba(201,162,39,.5);transform:translateY(-2px)}
+.file:hover::after{width:100%}
+.file .tag{font-family:var(--sans);font-size:10px;letter-spacing:.24em;color:var(--red-2)}
+.file .name{display:block;margin:8px 0 6px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--gold-2);word-break:break-all}
+.file .desc{font-size:13px;color:var(--muted);line-height:1.7}
+.arch-note{margin-top:18px;font-family:var(--sans);font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+.arch-note code{color:var(--gold);font-family:ui-monospace,Consolas,monospace}
+
+/* ---------- 页脚 ---------- */
+footer{border-top:1px solid var(--hair);margin-top:10px;padding:34px 0 46px;background:linear-gradient(180deg,transparent,rgba(143,29,29,.07))}
+footer .wrap{display:grid;gap:12px;text-align:center}
+footer .f-orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold-dim)}
+footer .f-orn i{display:block;height:1px;width:min(150px,24vw);background:linear-gradient(90deg,transparent,var(--hair))}
+footer .f-orn i:last-child{background:linear-gradient(270deg,transparent,var(--hair))}
+footer .f-orn span{width:7px;height:7px;border:1px solid var(--red);transform:rotate(45deg)}
+footer p{margin:0;font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--muted);line-height:2}
+footer p.b{color:var(--gold)}
+@media (max-width:860px){
+  .hero,.about{grid-template-columns:1fr}
+  .portrait{max-width:420px;margin:0 auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .post{grid-template-columns:1fr;gap:10px;padding:22px 20px}
+  .post .go{display:none}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部状态条：公网状态与访问协议（本地档案） -->
+<div class="strip"><div class="wrap">
+  <span><i class="dot"></i>公网 <b>已关闭</b> · 访问协议 <b>127.0.0.1 only</b></span>
+  <span>档案编号 <b>SYR-BLOG-8813</b> · 存档日期 <b>2026-12-13</b></span>
+</div></div>
+
+<!-- 报头：阿拉伯语 / 英语 / 中文 三语题名 -->
+<header class="masthead"><div class="wrap">
+  <div class="orn"><i></i><span></span><i></i></div>
+  <p class="ar-name">رئاسة الجمهورية العربية السورية</p>
+  <p class="en-name">Presidency of the Syrian Arab Republic · Historical Archive</p>
+  <p class="zh-name">总统府<em>·</em>私人博客</p>
+  <div class="rule"></div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#hero">序言</a>
+  <a href="#posts">日志</a>
+  <a href="#about">关于</a>
+  <a href="#archive">档案馆</a>
+</div></nav>
+
+<!-- 一 · 总统肖像 + 致敬语 -->
+<section id="hero"><div class="wrap">
+  <div class="hero">
+    <figure class="portrait" style="margin:0">
+      <img src="assets/president.png" alt="总统府官方肖像风格 · 象征性占位图" width="1328" height="1328">
+      <figcaption class="cap">
+        <span>官方肖像 · <b>象征性占位</b></span>
+        <span>No.001 / 1328px</span>
+      </figcaption>
+    </figure>
+    <div class="tribute">
+      <p class="kicker">序 言 · TRIBUTE</p>
+      <p class="ar-quote">باسم الشعب، نحفظ الذاكرة.</p>
+      <h1>以记忆为馆藏<br>
+        <span class="thin">IN THE NAME OF MEMORY</span>
+      </h1>
+      <p>这里是一间没有开放日的档案馆。深色的墙面、金色的编号、红色的印章——它们不为访客而设，只为把某些时刻固定下来。</p>
+      <p>致敬仍在记录的人：在停电的夜里写完的段落，在废墟边上按下的快门，在无人阅读时依然准确的日期。</p>
+      <div class="sig">
+        <span>私人档案</span><span>非官方机构</span><span>仅限本机</span><span>双语题名 AR / EN / 中文</span>
+      </div>
+      <div class="stats">
+        <div><b>03</b><span>收录日志</span></div>
+        <div><b>06</b><span>归档网页</span></div>
+        <div><b>2023</b><span>取证年份</span></div>
+        <div><b>8815</b><span>预览端口</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 二 · 博客文章列表（占位三篇链接） -->
+<section id="posts"><div class="wrap">
+  <div class="sec-head"><span class="num">02</span><h2>日 志 目 录</h2><span class="line"></span></div>
+  <div class="posts">
+    <article class="post">
+      <div class="no"><b>No.001</b>2026-12-13</div>
+      <div>
+        <h3><a href="#">大马士革的清晨：一份未完成的档案</a></h3>
+        <p class="meta">档案 · 城市记忆 · 阅读约 8 分钟</p>
+      </div>
+      <span class="go">占位链接 →</span>
+    </article>
+    <article class="post">
+      <div class="no"><b>No.002</b>2026-12-10</div>
+      <div>
+        <h3><a href="#">金与红：叙利亚官方视觉的百年线索</a></h3>
+        <p class="meta">视觉研究 · 配色取证 · 阅读约 12 分钟</p>
+      </div>
+      <span class="go">占位链接 →</span>
+    </article>
+    <article class="post">
+      <div class="no"><b>No.003</b>2026-12-06</div>
+      <div>
+        <h3><a href="#">回环协议：为什么我把博客关在 127.0.0.1</a></h3>
+        <p class="meta">工程 · 私密性 · 阅读约 6 分钟</p>
+      </div>
+      <span class="go">占位链接 →</span>
+    </article>
+  </div>
+  <p class="post-note">注：以上三篇为结构占位，正文待补；链接暂指向本页（#）。</p>
+</div></section>
+
+<!-- 三 · 关于我 -->
+<section id="about"><div class="wrap">
+  <div class="sec-head"><span class="num">03</span><h2>关 于 我</h2><span class="line"></span></div>
+  <div class="about">
+    <div>
+      <p class="lead">一个高二学生，浙江台州，选考政史地。</p>
+      <p>写博客不是为了被搜索到。它更像一个抽屉：把读过的、拍到的、想不清楚的东西按日期排好，编号，然后关上。所以我把它的门锁在回环地址里——127.0.0.1，只对本机开放。</p>
+      <p>这个页面的视觉重构参照了叙利亚总统府历史官网与叙利亚官方通讯社的存档版式：双语或三语题名、细金线、红色刊头、密排的标题列表。深色与金色是本页的再设计，红则取自归档页面里反复出现的 #ef3636 / #990000。</p>
+      <p class="quote">「档案馆的意义不在于被参观，而在于它还在。」</p>
+    </div>
+    <aside class="card">
+      <h4>档 案 卡</h4>
+      <dl>
+        <div><dt>所在地</dt><dd>浙江 · 台州</dd></div>
+        <div><dt>身份</dt><dd>高二 · 政史地</dd></div>
+        <div><dt>本站性质</dt><dd>私人 · 非官方</dd></div>
+        <div><dt>访问范围</dt><dd>127.0.0.1</dd></div>
+        <div><dt>后端端口</dt><dd>8813（未改动）</dd></div>
+        <div><dt>预览端口</dt><dd>8815</dd></div>
+        <div><dt>取证来源</dt><dd>Wayback Machine</dd></div>
+      </dl>
+    </aside>
+  </div>
+</div></section>
+
+<!-- 四 · 归档素材（相对路径引用本地取证文件） -->
+<section id="archive"><div class="wrap">
+  <div class="sec-head"><span class="num">04</span><h2>档 案 馆 藏</h2><span class="line"></span></div>
+  <div class="arch">
+    <a class="file" href="_syria_archive/presidency-2023.html">
+      <span class="tag">PRESIDENCY · 2025 SNAPSHOT</span>
+      <span class="name">presidency-2023.html</span>
+      <span class="desc">presidency.gov.sy 的归档命中页（Wayback 重定向至 20250716 快照，原 2023 快照缺失）。</span>
+    </a>
+    <a class="file" href="_syria_archive/sana-ar-2023.html">
+      <span class="tag">SANA · AR · 2024-01-01</span>
+      <span class="name">sana-ar-2023.html</span>
+      <span class="desc">叙利亚阿拉伯通讯社阿语首页快照，红色刊头 #ef3636 / #990000 的主要取证来源。</span>
+    </a>
+    <a class="file" href="_syria_archive/sana-en-2023.html">
+      <span class="tag">SANA · EN · 2024-01-01</span>
+      <span class="name">sana-en-2023.html</span>
+      <span class="desc">SANA 英文首页快照，双语题名与标题列表结构的参照。</span>
+    </a>
+    <a class="file" href="_syria_archive/moi-2023.html">
+      <span class="tag">MINISTRY OF INFO · 2024-01-01</span>
+      <span class="name">moi-2023.html</span>
+      <span class="desc">叙利亚新闻部（وزارة الإعلام）首页快照，新闻流与题名层级参照。</span>
+    </a>
+    <a class="file" href="_syria_archive/notes.md">
+      <span class="tag">NOTES · MARKDOWN</span>
+      <span class="name">notes.md</span>
+      <span class="desc">抓取日志：URL、归档命中时间戳、字节数、标题结构与主色统计。</span>
+    </a>
+    <a class="file" href="assets/president.png">
+      <span class="tag">PORTRAIT · GENERATED</span>
+      <span class="name">assets/president.png</span>
+      <span class="desc">总统府官方肖像风格·象征性占位图（Qwen 生成），可后续替换为本人照片。</span>
+    </a>
+  </div>
+  <p class="arch-note">取证方式：<code>Wayback Machine</code> 经本地代理 7897 抓取，原样落盘，未改写内容；文件仅供本机查阅。</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="f-orn"><i></i><span></span><i></i></div>
+  <p class="b">非官方网站 · 致敬性视觉重构 · 不代表任何机构或政治立场</p>
+  <p>LOCAL ARCHIVE ONLY · 127.0.0.1 · 公网未开放 · 无外部资源引用</p>
+</div></footer>
+
+</body>
+</html>
